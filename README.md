@@ -38,7 +38,7 @@ pnpm install
 ```
 
 ### 3. Konfigurasi Environment Variable
-Salin file bernama `.env.example` menjadi `.env`
+Salin file bernama `.env.example` menjadi `.env`, lalu isi `SANSEKAI_API_KEY` dengan API key Sansekai yang valid.
 
 ### 4. Jalankan Development Server
 Mulai server lokal untuk pengembangan:

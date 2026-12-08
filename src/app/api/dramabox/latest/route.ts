@@ -1,4 +1,4 @@
-import { safeJson, encryptedResponse, getRequestLanguage } from "@/lib/api-utils";
+import { safeJson, encryptedResponse, getRequestLanguage, withSansekaiApiKey } from "@/lib/api-utils";
 import { NextRequest, NextResponse } from "next/server";
 
 const UPSTREAM_API = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.sansekai.my.id/api") + "/dramabox";
@@ -6,7 +6,7 @@ const UPSTREAM_API = (process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.sanse
 export async function GET(request: NextRequest) {
   try {
     const lang = getRequestLanguage(request);
-    const response = await fetch(`${UPSTREAM_API}/get-latest?lang=${lang}`, {
+    const response = await fetch(withSansekaiApiKey(`${UPSTREAM_API}/get-latest?lang=${lang}`), {
       cache: 'no-store',});
 
     if (!response.ok) {
