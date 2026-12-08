@@ -52,16 +52,20 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
-      {
-        // Cache all static assets (JS, CSS, fonts, etc.) for 1 year (immutable)
-        source: "/_next/static/:path*",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=31536000, immutable",
-          },
-        ],
-      },
+      ...(process.env.NODE_ENV === "production"
+        ? [
+            {
+              // Cache production static assets for 1 year (immutable)
+              source: "/_next/static/:path*",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=31536000, immutable",
+                },
+              ],
+            },
+          ]
+        : []),
       {
         // Cache Next.js optimized images for 2 hours
         source: "/_next/image",
