@@ -18,7 +18,7 @@ export async function GET(request: NextRequest) {
     }
 
     const response = await fetch(
-      `${UPSTREAM_API}/get-episode?bookId=${encodeURIComponent(bookId)}&episodeNumber=${encodeURIComponent(episodeNumber)}&lang=${lang}`,
+      `${UPSTREAM_API}/get-episode?bookId=${encodeURIComponent(bookId)}&episodeNumber=${encodeURIComponent(episodeNumber)}&lang=${lang}${process.env.SANSEKAI_API_KEY ? `&apikey=${encodeURIComponent(process.env.SANSEKAI_API_KEY)}` : ""}`,
       {
         cache: 'no-store',
       }

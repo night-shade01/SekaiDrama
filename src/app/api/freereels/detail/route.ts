@@ -11,7 +11,14 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.sansekai.my.id/api"}/freereels/detailAndAllEpisode?key=${id}&lang=${lang}`, {
+    const targetUrl = new URL(`${process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.sansekai.my.id/api"}/freereels/detailAndAllEpisode`);
+    targetUrl.searchParams.set("key", id);
+    targetUrl.searchParams.set("lang", lang);
+    if (process.env.SANSEKAI_API_KEY?.trim()) {
+      targetUrl.searchParams.set("apikey", process.env.SANSEKAI_API_KEY.trim());
+    }
+
+    const res = await fetch(targetUrl.toString(), {
       method: "GET",
       headers: {
         "Content-Type": "application/json",

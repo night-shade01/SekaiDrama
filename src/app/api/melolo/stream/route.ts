@@ -13,11 +13,12 @@ export async function GET(request: NextRequest) {
 
   try {
     const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL || "https://api.sansekai.my.id/api";
-    let response = await fetch(`${baseUrl}/melolo/get-episode?videoId=${encodeURIComponent(videoId)}`, { cache: 'no-store' });
-    
-    if (!response.ok && response.status === 404) {
-      response = await fetch(`${baseUrl}/melolo/episode?videoId=${encodeURIComponent(videoId)}`, { cache: 'no-store' });
+    const targetUrl = new URL(`${baseUrl}/melolo/get-episode`);
+    targetUrl.searchParams.set("videoId", videoId);
+    if (process.env.SANSEKAI_API_KEY?.trim()) {
+      targetUrl.searchParams.set("apikey", process.env.SANSEKAI_API_KEY.trim());
     }
+    let response = await fetch(targetUrl.toString(), { cache: 'no-store' });
 
     if (!response.ok) {
       return encryptedResponse({ error: "Failed to fetch episode data" }, response.status);

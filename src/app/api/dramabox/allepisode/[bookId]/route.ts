@@ -15,7 +15,11 @@ export async function GET(
 
   // If API fetch -> proxy to upstream
   try {
-    const response = await fetch(`${UPSTREAM_API}/get-allepisode?bookId=${bookId}`, {
+    const apiKey = process.env.SANSEKAI_API_KEY?.trim();
+    const targetUrl = new URL(`${UPSTREAM_API}/get-allepisode`);
+    targetUrl.searchParams.set("bookId", bookId);
+    if (apiKey) targetUrl.searchParams.set("apikey", apiKey);
+    const response = await fetch(targetUrl.toString(), {
       cache: 'no-store',
     });
 

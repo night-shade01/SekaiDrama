@@ -20,6 +20,9 @@ export async function GET(request: Request) {
     targetUrl.searchParams.set("collection_id", collectionId);
     targetUrl.searchParams.set("episodeNumber", episodeNumber);
     targetUrl.searchParams.set("lang", lang);
+    if (process.env.SANSEKAI_API_KEY?.trim()) {
+      targetUrl.searchParams.set("apikey", process.env.SANSEKAI_API_KEY.trim());
+    }
 
     const res = await fetch(targetUrl.toString(), {
       cache: "no-store",

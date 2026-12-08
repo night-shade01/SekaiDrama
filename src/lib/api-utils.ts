@@ -12,6 +12,15 @@ export function getRequestLanguage(request: Request | { nextUrl: URL }): Support
   return normalizeLanguage(url.searchParams.get("lang"));
 }
 
+export function withSansekaiApiKey(url: string): string {
+  const apiKey = process.env.SANSEKAI_API_KEY?.trim();
+  if (!apiKey) return url;
+
+  const target = new URL(url);
+  target.searchParams.set("apikey", apiKey);
+  return target.toString();
+}
+
 export async function safeJson<T>(response: Response): Promise<T> {
   const text = await response.text();
   if (!text || !text.trim()) {
