@@ -64,28 +64,28 @@ const nextConfig: NextConfig = {
                 },
               ],
             },
+            {
+              // Cache Next.js optimized images for 2 hours
+              source: "/_next/image",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=7200, stale-while-revalidate=3600",
+                },
+              ],
+            },
+            {
+              // Cache public assets (favicon, logos, etc.) for 2 hours
+              source: "/:path(.*\\.(?:ico|png|jpg|jpeg|svg|webp|gif))",
+              headers: [
+                {
+                  key: "Cache-Control",
+                  value: "public, max-age=7200, stale-while-revalidate=3600",
+                },
+              ],
+            },
           ]
         : []),
-      {
-        // Cache Next.js optimized images for 2 hours
-        source: "/_next/image",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=7200, stale-while-revalidate=3600",
-          },
-        ],
-      },
-      {
-        // Cache public assets (favicon, logos, etc.) for 2 hours
-        source: "/:path(.*\\.(?:ico|png|jpg|jpeg|svg|webp|gif))",
-        headers: [
-          {
-            key: "Cache-Control",
-            value: "public, max-age=7200, stale-while-revalidate=3600",
-          },
-        ],
-      },
     ];
   },
 };
